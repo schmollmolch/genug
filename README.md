@@ -2,7 +2,7 @@
 
 [![Greenkeeper badge](https://badges.greenkeeper.io/schmollmolch/genug.svg)](https://greenkeeper.io/)
 
-https://genug.co
+https://zeitum.de
 
 ## tooling
 

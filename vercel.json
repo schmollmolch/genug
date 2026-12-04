@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "alias": "zeitum.de",
   "routes": [
     {
       "src": "/api/(?<func>[^/]+)/(?<id>[^/]+)",

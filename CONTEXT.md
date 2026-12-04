@@ -5,12 +5,12 @@ See [PLAN.md](./PLAN.md) for the implementation plan of the unfinished features 
 
 ## What the app is
 
-**genug!** ("enough!", deployed at genug.co) is a parent-facing **screen-time countdown app**: a parent starts a timer for their child (e.g. "John plays Splatoon"), and when the time runs out the child is supposed to be notified that screen time is over ("Zeit ist um. Bis bald!" / "Timer expired!").
+**genug!** ("enough!", deployed at zeitum.de) is a parent-facing **screen-time countdown app**: a parent starts a timer for their child (e.g. "John plays Splatoon"), and when the time runs out the child is supposed to be notified that screen time is over ("Zeit ist um. Bis bald!" / "Timer expired!").
 
 ## Architecture as built
 
 - Monorepo (yarn workspaces): `api/` (serverless functions on Vercel/Now, `@now/node`) + `frontend/` (React 16 + Ionic + Capacitor PWA).
-- `now.json` routes `/api/<func>/<id>` to serverless functions and everything else to the static frontend build; alias `genug.co`.
+- `vercel.json` routes `/api/<func>/<id>` to serverless functions and everything else to the static frontend build; alias `zeitum.de`.
 - Shared domain types in `types.d.ts`:
   - `Timer { id, name, status: 'paused' | 'running' | 'expired', started: ISO timestamp, remainingSecondsSinceLastStart }`
   - `User { name, timers: Timer[] }`, `BackendStatus = 'fine' | 'trouble' | 'dead'`
