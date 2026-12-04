@@ -6,7 +6,7 @@ import {
   IonCardContent,
   IonCardHeader
 } from "@ionic/react";
-import { Trans } from "@lingui/macro";
+import { Trans } from "@lingui/react/macro";
 import { connect } from "react-redux";
 
 import Log from "../../common/Log";

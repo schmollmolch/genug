@@ -1,7 +1,5 @@
 {
   "version": 2,
-  "scope": "genug",
-  "alias": "genug.co",
   "routes": [
     {
       "src": "/api/(?<func>[^/]+)/(?<id>[^/]+)",
@@ -15,13 +13,13 @@
   "builds": [
     {
       "src": "api/**/index.ts",
-      "use": "@now/node"
+      "use": "@vercel/node"
     },
     {
       "src": "frontend/package.json",
-      "use": "@now/static-build",
+      "use": "@vercel/static-build",
       "config": {
-        "distDir": "build"
+        "distDir": "dist"
       }
     }
   ]

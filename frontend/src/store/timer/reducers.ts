@@ -5,8 +5,6 @@ import {
   PAUSE_TIMER,
   CONTINUE_TIMER
 } from "./types";
-import moment from "moment";
-
 const initialState: TimerState = {
   name: "Heather",
   timers: [
@@ -45,7 +43,9 @@ export function timerReducer(
                 status: "paused",
                 remainingSecondsSinceLastStart:
                   t.remainingSecondsSinceLastStart -
-                  moment().diff(moment(t.started), "seconds")
+                  Math.floor(
+                    (Date.now() - new Date(t.started).getTime()) / 1000
+                  )
               }
             : t
         )

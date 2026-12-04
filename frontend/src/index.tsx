@@ -1,35 +1,28 @@
 import React, { Suspense } from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import "./index.css";
 
-import * as serviceWorker from "./serviceWorker";
+import { registerSW } from "virtual:pwa-register";
 
 import { I18nProvider } from "@lingui/react";
-import { catalogs, defaultLocale } from "./i18n";
+import { i18n } from "./i18n";
 
 import { Provider } from "react-redux";
 
 import App from "./App";
 import LoadingApp from "./LoadingApp";
 import configureStore from "./store";
-import { defineCustomElements } from "@ionic/pwa-elements/loader";
 
 const store = configureStore();
 
-ReactDOM.render(
+createRoot(document.getElementById("root")!).render(
   <Suspense fallback={<LoadingApp />}>
-    <I18nProvider language={defaultLocale} catalogs={catalogs}>
+    <I18nProvider i18n={i18n}>
       <Provider store={store}>
         <App />
       </Provider>
     </I18nProvider>
-  </Suspense>,
-  document.getElementById("root")
+  </Suspense>
 );
 
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://bit.ly/CRA-PWA
-serviceWorker.register();
-// Call the element loader after the app has been rendered the first time
-defineCustomElements(window);
+registerSW({ immediate: true });

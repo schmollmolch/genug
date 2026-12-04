@@ -1,15 +1,14 @@
-import { NowRequest, NowResponse } from "@now/node";
-import yeast from "yeast";
+import { VercelRequest, VercelResponse } from "@vercel/node";
 
 import { Timer } from "../../types";
 
-export default function(req: NowRequest, res: NowResponse) {
+export default function (req: VercelRequest, res: VercelResponse) {
   const id = req.query.id;
   if (!id) {
     res.status(401).send("Unauthorized");
   } else {
     const timer: Timer = {
-      id: yeast(),
+      id: crypto.randomUUID(),
       remainingSecondsSinceLastStart: 3576,
       started: new Date().toISOString(),
       status: "paused",

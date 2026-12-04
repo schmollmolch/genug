@@ -3,8 +3,9 @@ import { AuthActionTypes, LOGIN_FB } from "./types";
 import { ofType, combineEpics } from "redux-observable";
 import { delay, map, catchError } from "rxjs/operators";
 import { loginSucceeded, loginFailed } from "./actions";
+import { RootAction } from "../types";
 
-const loginFbEffect = (action$: Observable<AuthActionTypes>) =>
+const loginFbEffect = (action$: Observable<RootAction>) =>
   action$.pipe(
     ofType(LOGIN_FB),
     delay(500),

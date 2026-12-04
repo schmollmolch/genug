@@ -3,7 +3,7 @@ import { IonButton, IonIcon, IonBadge } from "@ionic/react";
 import { play, pause } from "ionicons/icons";
 
 import Log from "../../common/Log";
-import { Trans } from "@lingui/macro";
+import { Trans } from "@lingui/react/macro";
 
 import { TimerStatus } from "../../../../types";
 interface Props {

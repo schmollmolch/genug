@@ -1,5 +1,5 @@
-import { NowRequest, NowResponse } from "@now/node";
+import { VercelRequest, VercelResponse } from "@vercel/node";
 
-export default function(req: NowRequest, res: NowResponse) {
+export default function (req: VercelRequest, res: VercelResponse) {
   res.status(200).json({ hello: "beautiful world", status: "fine" });
 }

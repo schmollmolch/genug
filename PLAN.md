@@ -9,14 +9,14 @@ Implementation plan for the unfinished features described in [CONTEXT.md](./CONT
 | react / react-dom | 16.10 | ^19 (19.3.x) | Codemod available: `npx types-react-codemod@latest preset-19` |
 | @types/react, @types/react-dom | 16.9 | ^19 | |
 | typescript | 3.6.3 | ^5.9 | 6.0 in beta; stay on 5.9 stable |
-| react-scripts (CRA) | 3.2 | **remove** → vite ^8 + @vitejs/plugin-react | CRA is deprecated/unmaintained; migrate build to Vite |
+| react-scripts (CRA) | 3.2 | **remove** → vite ^8 + @vitejs/plugin-react + vitest ^4 | CRA is deprecated/unmaintained; migrate build to Vite |
 | @ionic/react, @ionic/core | 4.10-rc | ^8 (8.8.x) | Ionic 8 supports React 17+; component APIs used here (IonCard, IonButton, IonBadge, IonSpinner) are compatible |
 | ionicons | ~4.6.3 | ^8 | icon import paths unchanged (`ionicons/icons`) |
 | @ionic/pwa-elements | 1.4 | **remove** | deprecated; PWA features come from the service worker/Vite PWA plugin instead |
 | @capacitor/core, @capacitor/cli, capacitor.config.json | 1.2 | **remove** | dropping Capacitor — the app stays a pure PWA and uses the Web Push API (see Phase 4) |
 | firebase | ~7.1.0 | ^13 (13.x) | v9+ modular API (`firebase/auth`, `firebase/messaging`); rewrite all imports |
 | @lingui/react, @lingui/macro, @lingui/cli | 2.8 | ^6 (6.x) | v5+ split macros into `@lingui/react/macro`; new `lingui.config.ts`; catalogs switch to `messages.po` + compiled output via `lingui compile` |
-| redux | 4.0 | ^5 | |
+| redux | 4.0 | ^4.2.1 | redux-observable 2 peers redux <5; ^5 triggers peer conflict |
 | react-redux | 7.1 | ^9 | works with React 19 |
 | redux-observable | 1.2 | ^2.0 (stable; 3.0 is RC) | v2 requires RxJS 7 and new `createEpicMiddleware<RootEpic>()` typing |
 | rxjs | 6.5 | ^7 | `flatMap` → `mergeMap` (alias still works), `ofType` typing changes |
