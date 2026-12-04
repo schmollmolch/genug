@@ -13,7 +13,7 @@ Implementation plan for the unfinished features described in [CONTEXT.md](./CONT
 | @ionic/react, @ionic/core | 4.10-rc | ^8 (8.8.x) | Ionic 8 supports React 17+; component APIs used here (IonCard, IonButton, IonBadge, IonSpinner) are compatible |
 | ionicons | ~4.6.3 | ^8 | icon import paths unchanged (`ionicons/icons`) |
 | @ionic/pwa-elements | 1.4 | **remove** | deprecated; PWA features come from the service worker/Vite PWA plugin instead |
-| @capacitor/core, @capacitor/cli | 1.2 | ^8 (8.6.x) | plugin API moved from `Plugins` to direct imports (`@capacitor/push-notifications`) |
+| @capacitor/core, @capacitor/cli, capacitor.config.json | 1.2 | **remove** | dropping Capacitor — the app stays a pure PWA and uses the Web Push API (see Phase 4) |
 | firebase | ~7.1.0 | ^13 (13.x) | v9+ modular API (`firebase/auth`, `firebase/messaging`); rewrite all imports |
 | @lingui/react, @lingui/macro, @lingui/cli | 2.8 | ^6 (6.x) | v5+ split macros into `@lingui/react/macro`; new `lingui.config.ts`; catalogs switch to `messages.po` + compiled output via `lingui compile` |
 | redux | 4.0 | ^5 | |
@@ -28,33 +28,39 @@ Implementation plan for the unfinished features described in [CONTEXT.md](./CONT
 | root devDeps (eslint, prettier, husky) | 2019 pins | latest | eslint ^9 flat config, prettier ^3, husky ^9 |
 | Node engines | >=10.10 | >=20 | Vercel deprecated Node 18 (2025-09-01); use Node 20/22 LTS |
 
-## Phase 1 — Build & deploy migration
+## Phase 1 — Build & deploy migration (stays on Vercel's free Hobby tier)
 
 1. Replace `react-scripts` with Vite: new `vite.config.ts`, move `public/` assets, replace `%PUBLIC_URL%` usages, add service-worker/PWA setup (e.g. `vite-plugin-pwa`).
 2. Rename `now.json` → `vercel.json`; switch builder `@now/node` → `@vercel/node`; keep routes `/api/<func>/<id>` and static frontend; set `engines.node` to `>=20`.
 3. Replace tslint with eslint (flat config) or Biome; keep prettier + husky pre-commit.
-4. Verify `yarn build` and a Vercel deployment of both the static frontend and the two API functions.
+4. Free-tier check: static hosting + a few small serverless functions fit comfortably in the Hobby plan (100 GB bandwidth/month, ample function GB-hours). Caveats: function execution time is capped on Hobby (fine for these endpoints), and **Vercel Cron is a Pro feature** — scheduled jobs (Phase 4) must run elsewhere (Firebase scheduled functions or a GitHub Actions cron).
+5. Verify `yarn build` and a Vercel deployment of both the static frontend and the two API functions.
 
-## Phase 2 — Real authentication (replaces the mocked login)
+## Phase 2 — Real authentication with Google & Apple (replaces the mocked login)
 
 1. Initialize Firebase app in the frontend (modular SDK, config from env vars).
-2. Implement `LOGIN_FB` / `LOGIN_GITHUB` epics with `signInWithPopup` (Facebook + GitHub providers enabled in the `genugco` Firebase project).
+2. Implement `LOGIN_GOOGLE` / `LOGIN_APPLE` epics with `signInWithPopup` / `signInWithRedirect` (Google and Apple providers enabled in the `genugco` Firebase project). Note: Apple Sign-In requires a paid Apple Developer Program membership ($99/yr) plus a Services ID and key.
 3. Persist session via `onAuthStateChanged`; map Firebase user → `LOGIN_SUCCEEDED(email)` / `LOGIN_FAILED`.
 4. Add a logout action; guard `ParentView` on real auth state instead of the boolean mock.
 
-## Phase 3 — Backend: real timer storage & API
+## Phase 3 — Backend: real timer storage & API (Firebase, as originally envisioned)
 
-1. Choose Firestore (fits the existing Firebase project) via `firebase-admin` in the API functions.
+Firebase is not a new choice here — the original repo already depends on `firebase ~7.1.0` and links the Firebase project `genugco` in the README, so this phase finishes the intended stack (Firestore + Auth + FCM).
+
+1. Choose Firestore via `firebase-admin` in the API functions.
 2. `GET /api/timer/:id` → return the user's timers from Firestore instead of the hardcoded "John plays Splatoon" stub; keep 401 without id, add Firebase ID-token verification.
 3. Add `POST/PATCH /api/timer/:id` for pause/continue so state survives reloads (sync `status`, `started`, `remainingSecondsSinceLastStart`).
 4. `GET /api/status` → real health check (Firestore reachability) returning `BackendStatus`.
 
-## Phase 4 — The core feature: notify the child when time is over
+## Phase 4 — The core feature: notify the child when time is over (Web Push, no Capacitor)
 
-1. Add `@capacitor/push-notifications`; uncomment and modernize `frontend/src/components/parent/push.ts` `registerPush()` (direct plugin imports instead of `Plugins`).
-2. On the child's device: register → store the FCM token in Firestore under the timer/user.
-3. Expiry detection server-side: Firestore `onUpdate`/scheduled Cloud Function (or Vercel cron hitting the API) checks running timers whose `started + remainingSecondsSinceLastStart` has passed → set `status: "expired"` and send an FCM push ("Zeit ist um. Bis bald!").
-4. In-app fallback: when the app is open, a local per-second check flips the timer to `expired` and shows the badge (already sketched in `CountdownRunningState`).
+The app stays a pure PWA (still the right approach for a web-first family app). Capacitor is dropped — it only wraps the app as a native binary for the app stores, which we don't need. Notification delivery uses the **Web Push API** via FCM for web:
+
+1. Frontend: `firebase/messaging` (`getToken` with the VAPID key) to obtain the web push token; a service worker displays notifications while the app is closed.
+2. Store each device's web push token in Firestore under the timer/user.
+3. Expiry detection server-side: a Firebase scheduled function (or a GitHub Actions cron calling the API — Vercel Cron is Pro-only) checks running timers whose `started + remainingSecondsSinceLastStart` has passed → set `status: "expired"` and send the FCM web push ("Zeit ist um. Bis bald!").
+4. iOS caveat: web push on iOS/Safari only works after the PWA is added to the home screen (iOS 16.4+, delivered via APNS). Android/Chrome and desktop work in the browser directly.
+5. In-app fallback: when the app is open, a local per-second check flips the timer to `expired` and shows the badge (already sketched in `CountdownRunningState`).
 
 ## Phase 5 — Countdown correctness fixes
 
