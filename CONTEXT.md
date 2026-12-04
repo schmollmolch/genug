@@ -1,6 +1,7 @@
 # CONTEXT — genug!
 
 Reconstructed from the half-finished code in this repository (master @ 3b9a0cb).
+See [PLAN.md](./PLAN.md) for the implementation plan of the unfinished features and dependency updates.
 
 ## What the app is
 
