@@ -36,10 +36,10 @@ Implementation plan for the unfinished features described in [CONTEXT.md](./CONT
 4. Free-tier check: static hosting + a few small serverless functions fit comfortably in the Hobby plan (100 GB bandwidth/month, ample function GB-hours). Caveats: function execution time is capped on Hobby (fine for these endpoints), and **Vercel Cron is a Pro feature** — scheduled jobs (Phase 4) must run elsewhere (Firebase scheduled functions or a GitHub Actions cron).
 5. Verify `yarn build` and a Vercel deployment of both the static frontend and the two API functions.
 
-## Phase 2 — Real authentication with Google & Apple (replaces the mocked login)
+## Phase 2 — Real authentication with Google (replaces the mocked login)
 
 1. Initialize Firebase app in the frontend (modular SDK, config from env vars).
-2. Implement `LOGIN_GOOGLE` / `LOGIN_APPLE` epics with `signInWithPopup` / `signInWithRedirect` (Google and Apple providers enabled in the `genugco` Firebase project). Note: Apple Sign-In requires a paid Apple Developer Program membership ($99/yr) plus a Services ID and key.
+2. Implement a `LOGIN_GOOGLE` epic with `signInWithPopup` / `signInWithRedirect` (Google provider enabled in the `genugco` Firebase project). Google Sign-In is free on Firebase's Spark plan and needs no additional service costs; Apple Sign-In was dropped (requires the $99/yr Apple Developer Program).
 3. Persist session via `onAuthStateChanged`; map Firebase user → `LOGIN_SUCCEEDED(email)` / `LOGIN_FAILED`.
 4. Add a logout action; guard `ParentView` on real auth state instead of the boolean mock.
 
