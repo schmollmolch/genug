@@ -2,9 +2,9 @@ import {
   AuthState,
   AuthActionTypes,
   LOGIN_SUCCEEDED,
-  LOGIN_GITHUB,
-  LOGIN_FB,
-  LOGIN_FAILED
+  LOGIN_GOOGLE,
+  LOGIN_FAILED,
+  LOGOUT
 } from "./types";
 
 const initialState: AuthState = {
@@ -17,18 +17,11 @@ export function authReducer(
   action: AuthActionTypes
 ): AuthState {
   switch (action.type) {
-    case LOGIN_FB: {
+    case LOGIN_GOOGLE: {
       return {
         ...state,
         isLoggedIn: "inprogress",
-        loginProvider: "fb"
-      };
-    }
-    case LOGIN_GITHUB: {
-      return {
-        ...state,
-        isLoggedIn: "inprogress",
-        loginProvider: "github"
+        loginProvider: "google"
       };
     }
     case LOGIN_SUCCEEDED: {
@@ -42,6 +35,14 @@ export function authReducer(
       return {
         ...state,
         isLoggedIn: "failed",
+        email: undefined,
+        loginProvider: "none"
+      };
+    }
+    case LOGOUT: {
+      return {
+        ...state,
+        isLoggedIn: false,
         email: undefined,
         loginProvider: "none"
       };

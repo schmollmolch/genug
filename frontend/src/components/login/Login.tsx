@@ -10,21 +10,19 @@ import { Trans } from "@lingui/react/macro";
 import { connect } from "react-redux";
 
 import Log from "../../common/Log";
-import { loginFb, loginGithub } from "../../store/auth/actions";
+import { loginGoogle } from "../../store/auth/actions";
 import { AppState } from "../../store";
 
 interface LoginProps {
   loginInProgress: boolean;
   loginFailed: boolean;
-  loginFb: typeof loginFb;
-  loginGithub: typeof loginGithub;
+  loginGoogle: typeof loginGoogle;
 }
 
 const Login = (props: LoginProps) => {
   const login = () => {
-    Log.trace("login with FB", "Login");
-    // setState({ state: 'paused' });
-    props.loginFb();
+    Log.trace("login with Google", "Login");
+    props.loginGoogle();
   };
 
   return (
@@ -41,7 +39,7 @@ const Login = (props: LoginProps) => {
           </IonButton>
         ) : (
           <IonButton disabled={props.loginInProgress} onClick={login}>
-            <Trans>Login</Trans>...
+            <Trans>Login with Google</Trans>
           </IonButton>
         )}
       </IonCardContent>
@@ -54,7 +52,4 @@ const mapStateToProps = (state: AppState) => ({
   loginFailed: state.auth.isLoggedIn === "failed"
 });
 
-export default connect(
-  mapStateToProps,
-  { loginFb, loginGithub }
-)(Login);
+export default connect(mapStateToProps, { loginGoogle })(Login);

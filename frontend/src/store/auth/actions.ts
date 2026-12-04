@@ -1,20 +1,14 @@
 import {
   AuthActionTypes,
-  LOGIN_FB,
-  LOGIN_GITHUB,
+  LOGIN_GOOGLE,
   LOGIN_SUCCEEDED,
-  LOGIN_FAILED
+  LOGIN_FAILED,
+  LOGOUT
 } from "./types";
 
-export function loginFb(): AuthActionTypes {
+export function loginGoogle(): AuthActionTypes {
   return {
-    type: LOGIN_FB
-  };
-}
-
-export function loginGithub(): AuthActionTypes {
-  return {
-    type: LOGIN_GITHUB
+    type: LOGIN_GOOGLE
   };
 }
 
@@ -28,5 +22,11 @@ export function loginSucceeded(email: string): AuthActionTypes {
 export function loginFailed(error: string): AuthActionTypes {
   return {
     type: LOGIN_FAILED
+  };
+}
+
+export function logout(): AuthActionTypes {
+  return {
+    type: LOGOUT
   };
 }

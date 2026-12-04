@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import React, { act } from "react";
-import { it, expect } from "vitest";
+import { it, expect, vi } from "vitest";
+
+vi.mock("./firebase", () => ({ app: {}, auth: {} }));
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { I18nProvider } from "@lingui/react";

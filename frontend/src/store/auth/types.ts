@@ -1,27 +1,20 @@
 export interface AuthState {
   isLoggedIn: boolean | "inprogress" | "failed";
-  loginProvider: "fb" | "github" | "none";
+  loginProvider: "google" | "none";
   email?: string;
 }
 
-export const LOGIN_FB = "LOGIN_FB";
-export const LOGIN_GITHUB = "LOGIN_GITHUB";
+export const LOGIN_GOOGLE = "LOGIN_GOOGLE";
 export const LOGIN_SUCCEEDED = "LOGIN_SUCCEEDED";
 export const LOGIN_FAILED = "LOGIN_FAILED";
-
-// interface LoginAction {
-//     type: typeof LOGIN_FB | typeof LOGIN_GITHUB | typeof LOGIN_SUCCEEDED;
-//     email?: string
-// }
-
-// export type AuthActionTypes = LoginAction;
+export const LOGOUT = "LOGOUT";
 
 interface LoginAction {
   type:
-    | typeof LOGIN_FB
-    | typeof LOGIN_GITHUB
+    | typeof LOGIN_GOOGLE
     | typeof LOGIN_SUCCEEDED
-    | typeof LOGIN_FAILED;
+    | typeof LOGIN_FAILED
+    | typeof LOGOUT;
   email?: string;
 }
 

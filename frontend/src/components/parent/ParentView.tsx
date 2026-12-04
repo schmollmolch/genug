@@ -2,10 +2,13 @@ import React from "react";
 import "@ionic/core/css/core.css";
 import "@ionic/core/css/ionic.bundle.css";
 
+import { IonButton } from "@ionic/react";
+import { Trans } from "@lingui/react/macro";
 import { connect } from "react-redux";
 import { Countdown } from "../countdown";
 import { Timer } from "../../../../types";
 import { pauseTimer, continueTimer } from "../../store/timer/actions";
+import { logout } from "../../store/auth/actions";
 import { AppState } from "../../store";
 import { registerPush } from "./push";
 
@@ -16,6 +19,7 @@ interface ParentProps {
   userName: string;
   pauseTimer: typeof pauseTimer;
   continueTimer: typeof continueTimer;
+  logout: typeof logout;
 }
 
 class ParentView extends React.Component<ParentProps> {
@@ -36,6 +40,9 @@ class ParentView extends React.Component<ParentProps> {
           />
         ))}
         {this.props.timers.length === 0 && <Progress title="Loading" />}
+        <IonButton fill="outline" onClick={() => this.props.logout()}>
+          <Trans>Logout</Trans>
+        </IonButton>
       </div>
     );
   }
@@ -48,5 +55,5 @@ const mapStateToProps = (state: AppState) => ({
 
 export default connect(
   mapStateToProps,
-  { pauseTimer, continueTimer }
+  { pauseTimer, continueTimer, logout }
 )(ParentView);
