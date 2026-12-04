@@ -2,7 +2,7 @@
 
 Implementation plan for the unfinished features described in [CONTEXT.md](./CONTEXT.md), plus modernization of all dependencies to recent versions. Version targets reflect the latest stable releases as of late 2026.
 
-## Phase 0 — Dependency modernization (do first, everything else builds on it)
+## Phase 0 — Dependency modernization ✅ done
 
 | Package | Current (2019) | Target | Notes |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Implementation plan for the unfinished features described in [CONTEXT.md](./CONT
 | root devDeps (eslint, prettier, husky) | 2019 pins | latest | eslint ^9 flat config, prettier ^3, husky ^9 |
 | Node engines | >=10.10 | >=20 | Vercel deprecated Node 18 (2025-09-01); use Node 20/22 LTS |
 
-## Phase 1 — Build & deploy migration (stays on Vercel's free Hobby tier)
+## Phase 1 — Build & deploy migration ✅ done (stays on Vercel's free Hobby tier)
 
 1. Replace `react-scripts` with Vite: new `vite.config.ts`, move `public/` assets, replace `%PUBLIC_URL%` usages, add service-worker/PWA setup (e.g. `vite-plugin-pwa`).
 2. Rename `now.json` → `vercel.json`; switch builder `@now/node` → `@vercel/node`; keep routes `/api/<func>/<id>` and static frontend; set `engines.node` to `>=20`.
@@ -36,14 +36,14 @@ Implementation plan for the unfinished features described in [CONTEXT.md](./CONT
 4. Free-tier check: static hosting + a few small serverless functions fit comfortably in the Hobby plan (100 GB bandwidth/month, ample function GB-hours). Caveats: function execution time is capped on Hobby (fine for these endpoints), and **Vercel Cron is a Pro feature** — scheduled jobs (Phase 4) must run elsewhere (Firebase scheduled functions or a GitHub Actions cron).
 5. Verify `yarn build` and a Vercel deployment of both the static frontend and the two API functions.
 
-## Phase 2 — Real authentication with Google (replaces the mocked login)
+## Phase 2 — Real authentication with Google ✅ done
 
 1. Initialize Firebase app in the frontend (modular SDK, config from env vars).
 2. Implement a `LOGIN_GOOGLE` epic with `signInWithPopup` / `signInWithRedirect` (Google provider enabled in the `genugco` Firebase project). Google Sign-In is free on Firebase's Spark plan and needs no additional service costs; Apple Sign-In was dropped (requires the $99/yr Apple Developer Program).
 3. Persist session via `onAuthStateChanged`; map Firebase user → `LOGIN_SUCCEEDED(email)` / `LOGIN_FAILED`.
 4. Add a logout action; guard `ParentView` on real auth state instead of the boolean mock.
 
-## Phase 3 — Backend: real timer storage & API (Firebase, as originally envisioned)
+## Phase 3 — Backend: real timer storage & API ✅ done (Firebase, as originally envisioned)
 
 Firebase is not a new choice here — the original repo already depends on `firebase ~7.1.0` and links the Firebase project `genugco` in the README, so this phase finishes the intended stack (Firestore + Auth + FCM).
 
