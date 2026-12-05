@@ -1,6 +1,7 @@
 {
-  "name": "zeitum",
+  "name": "@zeitum/workspace",
   "version": "1.0.0",
+  "packageManager": "yarn@4.19.0",
   "repository": "https://github.com/schmollmolch/zeitum",
   "author": "Christian Scheja",
   "license": "MIT",
@@ -18,12 +19,7 @@
     "prettier": "^3.0.0",
     "pretty-quick": "^4.0.0"
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "pretty-quick --staged"
-    }
-  },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }

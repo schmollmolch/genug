@@ -54,6 +54,13 @@ typings/
 # Yarn Integrity file
 .yarn-integrity
 
+# Yarn Berry: keep the vendored release, ignore everything else
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
+!.yarn/patches
+!.yarn/sdks
+
 # dotenv environment variables file
 .env
 

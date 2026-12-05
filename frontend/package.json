@@ -1,5 +1,5 @@
 {
-  "name": "zeitum",
+  "name": "@zeitum/app",
   "version": "0.2.0",
   "private": true,
   "homepage": "https://zeitum.de/",
@@ -48,6 +48,6 @@
     "compile": "lingui compile"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }
