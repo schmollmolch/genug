@@ -1,4 +1,4 @@
-import { createStore, combineReducers, applyMiddleware } from "redux";
+import { createStore, combineReducers, applyMiddleware, Reducer, StoreEnhancer } from "redux";
 import { combineEpics, createEpicMiddleware, Epic } from "redux-observable";
 
 import { timerReducer } from "./timer/reducers";
@@ -19,10 +19,13 @@ const rootReducer = combineReducers({
 
 export type AppState = ReturnType<typeof rootReducer>;
 
-const epicMiddleware = createEpicMiddleware();
+const epicMiddleware = createEpicMiddleware<RootAction, RootAction, void, AppState>();
 
 export default function configureStore() {
-  const store = createStore(rootReducer, applyMiddleware(epicMiddleware));
+  const store = createStore(
+    rootReducer as unknown as Reducer<AppState, RootAction>,
+    applyMiddleware(epicMiddleware) as StoreEnhancer
+  );
 
   epicMiddleware.run(rootEpic);
 
