@@ -48,6 +48,6 @@
     "compile": "lingui compile"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }
