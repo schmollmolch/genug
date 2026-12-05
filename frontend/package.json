@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@ionic/core": "^8.0.0",
+    "@ionic/core": "^9.0.14",
     "@ionic/react": "^8.0.0",
     "@lingui/react": "^6.0.0",
     "debug": "^4.4.0",

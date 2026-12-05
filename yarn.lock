@@ -2497,7 +2497,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ionic/core@npm:8.8.21, @ionic/core@npm:^8.0.0":
+"@ionic/core@npm:8.8.21":
   version: 8.8.21
   resolution: "@ionic/core@npm:8.8.21"
   dependencies:
@@ -2505,6 +2505,17 @@ __metadata:
     ionicons: "npm:^8.1.1"
     tslib: "npm:^2.1.0"
   checksum: 10c0/ffe0574790c4ea657c16e97bb080dbcbda0d7a8831484ef298de46f9a3c909d262d171f824befc691c8d3a7a93c47d6dbc5a7cc692dee4d4d3d1ac778556d670
+  languageName: node
+  linkType: hard
+
+"@ionic/core@npm:^9.0.14":
+  version: 9.0.15
+  resolution: "@ionic/core@npm:9.0.15"
+  dependencies:
+    "@stencil/core": "npm:^4.45.5"
+    ionicons: "npm:^8.1.1"
+    tslib: "npm:^2.1.0"
+  checksum: 10c0/8c22af324b398344ef476876072c5a50473637ea40610fbe3a6e86457fbc065ac5c81ef120d926f04ff0e56c56abdad3b64fd519ce89a87be947dbe66b11dbb5
   languageName: node
   linkType: hard
 
@@ -3978,7 +3989,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stencil/core@npm:^4.43.5":
+"@stencil/core@npm:^4.43.5, @stencil/core@npm:^4.45.5":
   version: 4.45.6
   resolution: "@stencil/core@npm:4.45.6"
   dependencies:
@@ -4774,7 +4785,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@zeitum/app@workspace:frontend"
   dependencies:
-    "@ionic/core": "npm:^8.0.0"
+    "@ionic/core": "npm:^9.0.14"
     "@ionic/react": "npm:^8.0.0"
     "@lingui/cli": "npm:^6.0.0"
     "@lingui/react": "npm:^6.0.0"
