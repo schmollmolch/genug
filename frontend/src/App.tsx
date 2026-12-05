@@ -1,7 +1,9 @@
 import React from "react";
 import "./App.css";
-import "@ionic/core/css/core.css";
-import "@ionic/core/css/ionic.bundle.css";
+import "@ionic/react/css/core.css";
+import "@ionic/react/css/normalize.css";
+import "@ionic/react/css/structure.css";
+import "@ionic/react/css/typography.css";
 import logo from "./logo.svg";
 
 import {

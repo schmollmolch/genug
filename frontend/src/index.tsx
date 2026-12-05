@@ -8,10 +8,13 @@ import { I18nProvider } from "@lingui/react";
 import { i18n } from "./i18n";
 
 import { Provider } from "react-redux";
+import { setupIonicReact } from "@ionic/react";
 
 import App from "./App";
 import LoadingApp from "./LoadingApp";
 import configureStore from "./store";
+
+setupIonicReact();
 
 const store = configureStore();
 

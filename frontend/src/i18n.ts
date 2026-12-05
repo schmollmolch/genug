@@ -1,6 +1,6 @@
 import { setupI18n } from "@lingui/core";
-import { messages as catalogDe } from "./locales/de/messages.po";
-import { messages as catalogEn } from "./locales/en/messages.po";
+import catalogDe from "./locales/de/messages";
+import catalogEn from "./locales/en/messages";
 
 export const locales = {
   en: "English",
@@ -11,5 +11,5 @@ export const defaultLocale = navigator.language.split("-")[0] || "de";
 export const i18n = setupI18n({
   locale: defaultLocale,
   locales: ["en", "de"],
-  messages: { en: catalogEn, de: catalogDe }
+  messages: { en: catalogEn.messages, de: catalogDe.messages }
 });
