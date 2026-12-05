@@ -1,5 +1,4 @@
 {
   "framework": null,
-  "buildCommand": "yarn build",
-  "outputDirectory": ".vercel/output"
+  "buildCommand": "yarn build"
 }
