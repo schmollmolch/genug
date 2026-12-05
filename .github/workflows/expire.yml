@@ -1,5 +1,8 @@
 name: Expire timers
 
+permissions:
+  contents: read
+
 on:
   schedule:
     - cron: "* * * * *"

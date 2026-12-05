@@ -1,7 +1,5 @@
 # ![genug](./docs/assets/logo_32x32.png) genug!
 
-[![Greenkeeper badge](https://badges.greenkeeper.io/schmollmolch/genug.svg)](https://greenkeeper.io/)
-
 https://zeitum.de
 
 ## tooling
