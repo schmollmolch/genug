@@ -40,7 +40,7 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "vite build",
+    "build": "vite build && mkdir -p ../dist && cp -rf dist/. ../dist/",
     "preview": "vite preview",
     "test": "vitest run",
     "vercel-build": "vite build",
