@@ -12,7 +12,7 @@ export const i18n = setupI18n({
   locale: defaultLocale,
   locales: ["en", "de"],
   messages: {
-    en: catalogEn.messages as Messages,
-    de: catalogDe.messages as Messages
+    en: catalogEn.messages as unknown as Messages,
+    de: catalogDe.messages as unknown as Messages
   }
 });
