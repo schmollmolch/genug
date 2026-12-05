@@ -7,7 +7,11 @@ import { Trans } from "@lingui/react/macro";
 import { connect } from "react-redux";
 import { Countdown } from "../countdown";
 import { Timer } from "../../../../types";
-import { pauseTimer, continueTimer } from "../../store/timer/actions";
+import {
+  pauseTimer,
+  continueTimer,
+  expireTimer
+} from "../../store/timer/actions";
 import { logout } from "../../store/auth/actions";
 import { AppState } from "../../store";
 import { registerPush } from "./push";
@@ -19,13 +23,14 @@ interface ParentProps {
   userName: string;
   pauseTimer: typeof pauseTimer;
   continueTimer: typeof continueTimer;
+  expireTimer: typeof expireTimer;
   logout: typeof logout;
 }
 
 class ParentView extends React.Component<ParentProps> {
   constructor(props: ParentProps) {
     super(props);
-    registerPush();
+    void registerPush();
   }
 
   render() {
@@ -37,6 +42,7 @@ class ParentView extends React.Component<ParentProps> {
             timer={timer}
             pauseTimer={() => this.props.pauseTimer(timer)}
             continueTimer={() => this.props.continueTimer(timer)}
+            expireTimer={() => this.props.expireTimer(timer)}
           />
         ))}
         {this.props.timers.length === 0 && <Progress title="Loading" />}
@@ -55,5 +61,5 @@ const mapStateToProps = (state: AppState) => ({
 
 export default connect(
   mapStateToProps,
-  { pauseTimer, continueTimer, logout }
+  { pauseTimer, continueTimer, expireTimer, logout }
 )(ParentView);

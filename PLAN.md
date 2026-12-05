@@ -52,7 +52,7 @@ Firebase is not a new choice here — the original repo already depends on `fire
 3. Add `POST/PATCH /api/timer/:id` for pause/continue so state survives reloads (sync `status`, `started`, `remainingSecondsSinceLastStart`).
 4. `GET /api/status` → real health check (Firestore reachability) returning `BackendStatus`.
 
-## Phase 4 — The core feature: notify the child when time is over (Web Push, no Capacitor)
+## Phase 4 — The core feature: notify the child when time is over ✅ done (Web Push, no Capacitor)
 
 The app stays a pure PWA (still the right approach for a web-first family app). Capacitor is dropped — it only wraps the app as a native binary for the app stores, which we don't need. Notification delivery uses the **Web Push API** via FCM for web:
 
@@ -62,19 +62,25 @@ The app stays a pure PWA (still the right approach for a web-first family app). 
 4. iOS caveat: web push on iOS/Safari only works after the PWA is added to the home screen (iOS 16.4+, delivered via APNS). Android/Chrome and desktop work in the browser directly.
 5. In-app fallback: when the app is open, a local per-second check flips the timer to `expired` and shows the badge (already sketched in `CountdownRunningState`).
 
-## Phase 5 — Countdown correctness fixes
+## Phase 5 — Countdown correctness fixes ✅ done
 
 1. `Countdown.tsx`: replace `setTimeout` during render with a `useEffect` + `setInterval(1000)` (or a single effect keyed on `status`).
 2. Remove or replace the `pauseEffect` 30 s auto-continue placeholder in `store/timer/effects.ts` (it silently resumes paused timers).
 3. Add the missing `running → expired` transition in the reducer/effects when `remainingSecondsSinceLastStart` hits 0.
 4. Sync pause/continue to the API (Phase 3) instead of local-only state.
 
-## Phase 6 — i18n, tests, polish
+## Phase 6 — i18n, tests, polish ✅ done
 
 1. Migrate Lingui config to v6 (`lingui.config.ts`), fix macro imports (`@lingui/react/macro`), wrap the app in `I18nProvider`, activate locale from `navigator.language`.
 2. Replace the CRA smoke test with a Vite-compatible test runner (vitest) covering the timer reducer (pause/continue/expire math).
 3. Re-enable Dependabot/Renovate so the Phase 0 versions don't rot again.
 
+## Phase 7 — CI/CD via GitHub Actions ✅ done
+
+1. `.github/workflows/ci.yml`: on every push/PR to `main` — install, typecheck (api, frontend, service worker), vitest, vite build; on `main` it also deploys to Vercel production via `amondnet/vercel-action` (needs `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` secrets).
+2. `.github/workflows/expire.yml`: cron every minute calling `POST https://zeitum.de/api/expire` with the `CRON_SECRET` header (Vercel Cron is Pro-only, so the schedule runs on GitHub Actions' free tier).
+3. `.github/dependabot.yml`: weekly dependency updates for root, `api/`, `frontend/`, and GitHub Actions.
+
 ## Suggested order
 
-Phase 0 → Phase 1 → Phase 2 → Phase 3 → Phase 5 → Phase 4 → Phase 6 (push notifications depend on real auth + persistence; countdown fixes are quick wins that can land any time after Phase 0).
+Phase 0 → Phase 1 → Phase 2 → Phase 3 → Phase 5 → Phase 4 → Phase 6 → Phase 7 (all done; manual setup steps are in [CHECKLIST.md](./CHECKLIST.md)).

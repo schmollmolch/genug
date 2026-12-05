@@ -1,0 +1,12 @@
+name: Expire timers
+
+on:
+  schedule:
+    - cron: "* * * * *"
+  workflow_dispatch:
+
+jobs:
+  call:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -H "x-cron-secret: ${{ secrets.CRON_SECRET }}" https://zeitum.de/api/expire

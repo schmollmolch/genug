@@ -2,7 +2,12 @@ import { Observable, from, of } from "rxjs";
 import { map, flatMap, catchError, ignoreElements } from "rxjs/operators";
 import { ofType, combineEpics } from "redux-observable";
 import { Timer } from "../../../../types";
-import { TimerActionTypes, PAUSE_TIMER, CONTINUE_TIMER } from "./types";
+import {
+  TimerActionTypes,
+  PAUSE_TIMER,
+  CONTINUE_TIMER,
+  EXPIRE_TIMER
+} from "./types";
 import { addTimer } from "./actions";
 import { AuthActionTypes, LOGIN_SUCCEEDED } from "../auth/types";
 import { loginFailed } from "../auth/actions";
@@ -52,6 +57,9 @@ const updatedTimer = (action: TimerActionTypes): Timer => {
   if (action.type === CONTINUE_TIMER) {
     return { ...t, status: "running", started: new Date().toISOString() };
   }
+  if (action.type === EXPIRE_TIMER) {
+    return { ...t, status: "expired", remainingSecondsSinceLastStart: 0 };
+  }
   return {
     ...t,
     status: "paused",
@@ -63,7 +71,7 @@ const updatedTimer = (action: TimerActionTypes): Timer => {
 
 const syncEffect = (action$: Observable<RootAction>) =>
   action$.pipe(
-    ofType(PAUSE_TIMER, CONTINUE_TIMER),
+    ofType(PAUSE_TIMER, CONTINUE_TIMER, EXPIRE_TIMER),
     map(a => updatedTimer(a as TimerActionTypes)),
     flatMap(syncTimer),
     ignoreElements(),

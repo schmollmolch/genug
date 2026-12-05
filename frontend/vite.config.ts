@@ -8,6 +8,9 @@ export default defineConfig({
     react(),
     lingui({ macroTransform: true }),
     VitePWA({
+      strategies: "injectManifest",
+      srcDir: "src",
+      filename: "sw.ts",
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "robots.txt"],
       manifest: {

@@ -3,7 +3,8 @@ import {
   TimerActionTypes,
   ADD_TIMER,
   PAUSE_TIMER,
-  CONTINUE_TIMER
+  CONTINUE_TIMER,
+  EXPIRE_TIMER
 } from "./types";
 const initialState: TimerState = {
   name: "Heather",
@@ -47,6 +48,16 @@ export function timerReducer(
                     (Date.now() - new Date(t.started).getTime()) / 1000
                   )
               }
+            : t
+        )
+      };
+    }
+    case EXPIRE_TIMER: {
+      return {
+        ...state,
+        timers: state.timers.map(t =>
+          t.id === action.timer.id
+            ? { ...t, status: "expired", remainingSecondsSinceLastStart: 0 }
             : t
         )
       };

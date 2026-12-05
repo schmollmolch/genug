@@ -13,6 +13,7 @@ interface Props {
   timer: Timer;
   pauseTimer: () => void;
   continueTimer: () => void;
+  expireTimer: () => void;
 }
 
 const format = (totalSeconds: number): string => {
@@ -35,14 +36,15 @@ export const Countdown = (props: Props) => {
     current_seconds_left: getCurrentSecondsLeft(props.timer)
   });
 
-  if (props.timer.status === "running")
-    setTimeout(
-      () =>
-        setState({
-          current_seconds_left: getCurrentSecondsLeft(props.timer)
-        }),
-      1000
-    );
+  React.useEffect(() => {
+    if (props.timer.status !== "running") return;
+    const interval = setInterval(() => {
+      const left = getCurrentSecondsLeft(props.timer);
+      setState({ current_seconds_left: left });
+      if (left <= 0) props.expireTimer();
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [props.timer, props.expireTimer]);
 
   return (
     <IonCard>
