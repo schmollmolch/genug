@@ -9,6 +9,7 @@ export interface Timer {
     status: TimerStatus
     started: string // ISO timestamp
     remainingSecondsSinceLastStart: number
+    notified?: boolean
 }
 
 export type TimerStatus = 'paused' | 'running' | 'expired'

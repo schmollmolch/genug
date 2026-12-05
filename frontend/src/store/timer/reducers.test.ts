@@ -1,6 +1,12 @@
 import { it, expect } from "vitest";
 import { timerReducer } from "./reducers";
-import { pauseTimer, continueTimer, expireTimer, addTimer } from "./actions";
+import {
+  pauseTimer,
+  continueTimer,
+  expireTimer,
+  addTimer,
+  createTimer
+} from "./actions";
 import { Timer } from "../../../../types";
 
 const baseTimer: Timer = {
@@ -35,4 +41,24 @@ it("expire sets status expired and zeroes remaining", () => {
   const state = timerReducer(stateWith(baseTimer), expireTimer(baseTimer));
   expect(state.timers[0].status).toBe("expired");
   expect(state.timers[0].remainingSecondsSinceLastStart).toBe(0);
+});
+
+it("create adds a new paused timer with the budget as remaining seconds", () => {
+  const state = timerReducer(undefined, createTimer("Breakfast", 30));
+  expect(state.timers).toHaveLength(1);
+  const created = state.timers[0];
+  expect(created.name).toBe("Breakfast");
+  expect(created.status).toBe("paused");
+  expect(created.remainingSecondsSinceLastStart).toBe(30 * 60);
+  expect(created.id).toBeTruthy();
+  expect(new Date(created.started).getTime()).toBeGreaterThan(Date.now() - 5000);
+});
+
+it("add is an upsert: re-adding the same id does not duplicate", () => {
+  const state = timerReducer(
+    stateWith(baseTimer),
+    addTimer({ ...baseTimer, name: "renamed" })
+  );
+  expect(state.timers).toHaveLength(1);
+  expect(state.timers[0].name).toBe("renamed");
 });

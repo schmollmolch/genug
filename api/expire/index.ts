@@ -18,6 +18,7 @@ export default async function (req: VercelRequest, res: VercelResponse) {
   const expired: { ownerUid: string; timer: Timer }[] = [];
   for (const docSnap of snap.docs) {
     const timer = { id: docSnap.id, ...(docSnap.data() as Omit<Timer, "id">) };
+    if (timer.notified) continue;
     const endsAt =
       new Date(timer.started).getTime() +
       timer.remainingSecondsSinceLastStart * 1000;
@@ -25,7 +26,8 @@ export default async function (req: VercelRequest, res: VercelResponse) {
       const updated: Timer = {
         ...timer,
         status: "expired",
-        remainingSecondsSinceLastStart: 0
+        remainingSecondsSinceLastStart: 0,
+        notified: true
       };
       await docSnap.ref.set(updated, { merge: true });
       const ownerUid = docSnap.ref.parent.parent?.id;
@@ -34,19 +36,30 @@ export default async function (req: VercelRequest, res: VercelResponse) {
   }
 
   for (const { ownerUid, timer } of expired) {
-    const devices = await db
+    const userDevices = await db
       .collection("users")
       .doc(ownerUid)
       .collection("devices")
       .get();
-    const tokens = devices.docs.map(d => d.id);
+    const timerDevices = await db
+      .collection("users")
+      .doc(ownerUid)
+      .collection("timers")
+      .doc(timer.id)
+      .collection("devices")
+      .get();
+    const tokens = [
+      ...userDevices.docs.map(d => d.id),
+      ...timerDevices.docs.map(d => d.id)
+    ];
     if (tokens.length > 0) {
       await getMessaging().sendEachForMulticast({
         tokens,
         notification: {
           title: "zeitum",
           body: `Zeit ist um: ${timer.name}. Bis bald!`
-        }
+        },
+        data: { timerId: timer.id }
       });
     }
   }

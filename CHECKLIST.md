@@ -28,13 +28,20 @@ Everything in code is done (see [PLAN.md](./PLAN.md)). These are the manual step
 
 - [x] Authentication → Sign-in method → enable **Google**; add `zeitum.de` (and the Vercel preview domain) to **Authorized domains**
 - [x] Firestore Database → create database (production mode), region eur3 (Frankfurt)
-- [x] Security rules:
+- [x] Security rules (deployed via `firebase deploy --only firestore:rules`, source of truth is [firestore.rules](./firestore.rules)):
   ```
   rules_version = '2';
   service cloud.firestore {
     match /databases/{database}/documents {
-      match /users/{uid}/{document=**} {
+      match /users/{uid} {
         allow read, write: if request.auth != null && request.auth.uid == uid;
+        match /timers/{timerId} {
+          allow read: if true;
+          allow write: if request.auth != null && request.auth.uid == uid;
+          match /devices/{token} {
+            allow create: if true;
+          }
+        }
       }
     }
   }
