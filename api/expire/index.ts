@@ -44,7 +44,7 @@ export default async function (req: VercelRequest, res: VercelResponse) {
       await getMessaging().sendEachForMulticast({
         tokens,
         notification: {
-          title: "genug!",
+          title: "zeitum",
           body: `Zeit ist um: ${timer.name}. Bis bald!`
         }
       });

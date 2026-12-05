@@ -22,8 +22,8 @@ jobs:
       - run: yarn tsc -p api/tsconfig.json --noEmit
       - run: yarn tsc -p frontend/tsconfig.json --noEmit
       - run: yarn tsc -p frontend/tsconfig.sw.json --noEmit
-      - run: yarn workspace genug test
-      - run: yarn workspace genug build
+      - run: yarn workspace zeitum test
+      - run: yarn workspace zeitum build
 
   deploy:
     needs: build

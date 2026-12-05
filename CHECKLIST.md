@@ -1,6 +1,13 @@
 # CHECKLIST — manual setup steps
 
-Everything in code is done (see [PLAN.md](./PLAN.md)). These are the manual steps to configure the external services. App domain: **zeitum.de**.
+Everything in code is done (see [PLAN.md](./PLAN.md)). These are the manual steps to configure the external services. App domain: **zeitum.de** (registration confirmed).
+
+## 0. Renames (genug → zeitum)
+
+- [ ] Rename the GitHub repo: Settings → General → `genug` → `zeitum` (old URLs redirect automatically; update local remote with `git remote set-url origin https://github.com/schmollmolch/zeitum.git`)
+- [ ] Rename the Vercel project (Project → Settings → General → project name `zeitum`) so the default `*.vercel.app` domain matches
+- [ ] Firebase project `genugco` can stay as-is (project ID is referenced in env vars); optionally create/rename a project to `zeitum` and update the env vars accordingly
+- [ ] Code-side renames are already done: package names (`zeitum`, `@zeitum/api`), workspace name (CI uses `yarn workspace zeitum`), app title/manifest/PWA name, push notification title, log namespace
 
 ## 1. Domain (all-inkl.com)
 
@@ -10,7 +17,7 @@ Everything in code is done (see [PLAN.md](./PLAN.md)). These are the manual step
 
 ## 2. Vercel
 
-- [ ] Create a project from the GitHub repo `schmollmolch/genug` (framework preset: "Other", root dir `/`, `vercel.json` is picked up automatically)
+- [ ] Create a project from the GitHub repo `schmollmolch/zeitum` (framework preset: "Other", root dir `/`, `vercel.json` is picked up automatically)
 - [ ] Add the domain zeitum.de (and www) in Project → Domains
 - [ ] Set Node.js version to 22 in Project → Settings
 - [ ] Environment variables (Production + Preview):

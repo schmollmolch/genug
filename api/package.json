@@ -1,11 +1,11 @@
 {
-  "name": "@genug/api",
+  "name": "@zeitum/api",
   "version": "0.0.1",
-  "description": "Genug backend api",
+  "description": "Zeitum backend api",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/schmollmolch/genug",
+    "url": "https://github.com/schmollmolch/zeitum",
     "directory": "api"
   },
   "dependencies": {

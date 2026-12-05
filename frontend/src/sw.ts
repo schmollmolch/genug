@@ -15,7 +15,7 @@ initializeApp({
 });
 
 onBackgroundMessage(getMessaging(), payload => {
-  const title = payload.notification?.title ?? "genug!";
+  const title = payload.notification?.title ?? "zeitum";
   const body = payload.notification?.body ?? "Zeit ist um. Bis bald!";
   void self.registration.showNotification(title, { body });
 });

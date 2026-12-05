@@ -1,2 +1,2 @@
-# ![genug](./assets/logo_32x32.png) genug! 
+# ![zeitum](./assets/logo_32x32.png) zeitum!
 

@@ -1,4 +1,4 @@
-# ![genug](./docs/assets/logo_32x32.png) genug!
+# ![zeitum](./docs/assets/logo_32x32.png) zeitum!
 
 https://zeitum.de
 

@@ -1,6 +1,6 @@
 import debug from "debug";
 
-const BASE = "genug";
+const BASE = "zeitum";
 // const COLOURS = {
 //     trace: 'lightblue',
 //     info: 'blue',

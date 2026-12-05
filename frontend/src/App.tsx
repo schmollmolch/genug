@@ -32,8 +32,8 @@ const App = (props: AppProps) => {
             <IonBackButton />
           </IonButtons>
           <IonTitle>
-            <img src={logo} className="genug-logo" alt="logo" />
-            genug!
+            <img src={logo} className="zeitum-logo" alt="logo" />
+            zeitum
           </IonTitle>
         </IonToolbar>
       </IonHeader>

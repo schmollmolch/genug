@@ -1,11 +1,11 @@
-# CONTEXT — genug!
+# CONTEXT — zeitum!
 
 Reconstructed from the half-finished code in this repository (master @ 3b9a0cb).
 See [PLAN.md](./PLAN.md) for the implementation plan of the unfinished features and dependency updates.
 
 ## What the app is
 
-**genug!** ("enough!", deployed at zeitum.de) is a parent-facing **screen-time countdown app**: a parent starts a timer for their child (e.g. "John plays Splatoon"), and when the time runs out the child is supposed to be notified that screen time is over ("Zeit ist um. Bis bald!" / "Timer expired!").
+**zeitum** ("time's up", deployed at zeitum.de) is a parent-facing **screen-time countdown app**: a parent starts a timer for their child (e.g. "John plays Splatoon"), and when the time runs out the child is supposed to be notified that screen time is over ("Zeit ist um. Bis bald!" / "Timer expired!").
 
 ## Architecture as built
 

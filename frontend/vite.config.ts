@@ -14,8 +14,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["favicon.ico", "robots.txt"],
       manifest: {
-        name: "genug!",
-        short_name: "genug",
+        name: "zeitum",
+        short_name: "zeitum",
         start_url: "/",
         display: "standalone",
         theme_color: "#000000",

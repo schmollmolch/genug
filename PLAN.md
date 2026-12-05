@@ -1,4 +1,4 @@
-# PLAN — finishing genug!
+# PLAN — finishing zeitum!
 
 Implementation plan for the unfinished features described in [CONTEXT.md](./CONTEXT.md), plus modernization of all dependencies to recent versions. Version targets reflect the latest stable releases as of late 2026.
 

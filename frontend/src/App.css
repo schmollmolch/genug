@@ -2,8 +2,8 @@
   text-align: center;
 }
 
-.genug-logo {
-  animation: genug-logo-spin infinite 20s cubic-bezier(1,0.1,0.1,1);
+.zeitum-logo {
+  animation: zeitum-logo-spin infinite 20s cubic-bezier(1,0.1,0.1,1);
   height: 30px;
   pointer-events: none;
   float:left;
@@ -25,7 +25,7 @@
   color: #000000;
 }
 
-@keyframes genug-logo-spin {
+@keyframes zeitum-logo-spin {
   0%,90% { /* creates delay */
     transform: rotate(0deg);
   }
