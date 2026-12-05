@@ -9,6 +9,7 @@ import logo from "./logo.svg";
 import {
   IonApp,
   IonContent,
+  IonFooter,
   IonHeader,
   IonToolbar,
   IonBackButton,
@@ -41,6 +42,14 @@ const App = (props: AppProps) => {
       </IonHeader>
 
       <IonContent>{props.loggedIn ? <ParentView /> : <Login />}</IonContent>
+
+      <IonFooter>
+        <IonToolbar>
+          <div className="commit-hash">
+            <code>{import.meta.env.VITE_COMMIT_HASH}</code>
+          </div>
+        </IonToolbar>
+      </IonFooter>
     </IonApp>
   );
 };
