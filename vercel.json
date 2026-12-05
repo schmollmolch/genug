@@ -1,4 +1,10 @@
 {
-  "framework": null,
-  "buildCommand": "yarn build"
+  "buildCommand": "yarn workspace @zeitum/app build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/:func/:id",
+      "destination": "/api/:func?id=:id"
+    }
+  ]
 }
