@@ -2,10 +2,12 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { lingui } from "@lingui/vite-plugin";
 import { VitePWA } from "vite-plugin-pwa";
+import { apiFunctions } from "./vite.api-plugin.ts";
 
 export default defineConfig({
   plugins: [
     react(),
+    apiFunctions(),
     lingui({ macroTransform: true }),
     VitePWA({
       strategies: "injectManifest",
