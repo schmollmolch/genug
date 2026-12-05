@@ -69,3 +69,5 @@ typings/
 
 # Mac
 .DS_Store
+.vercel
+.env*
