@@ -7,7 +7,7 @@
   "type": "module",
   "dependencies": {
     "@ionic/core": "^9.0.14",
-    "@ionic/react": "^8.0.0",
+    "@ionic/react": "^9.0.14",
     "@lingui/react": "^6.0.0",
     "debug": "^4.4.0",
     "firebase": "^13.0.0",
