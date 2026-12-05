@@ -11,7 +11,8 @@
     "frontend"
   ],
   "scripts": {
-    "on": "yarn workspace @zeitum/app dev"
+    "on": "yarn workspace @zeitum/app dev",
+    "build": "yarn workspace @zeitum/app build"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.0.0",

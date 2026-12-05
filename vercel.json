@@ -1,6 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "yarn workspace @zeitum/app build",
   "rewrites": [
     {
       "source": "/api/:func/:id",
