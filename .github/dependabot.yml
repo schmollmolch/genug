@@ -4,15 +4,19 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    target-branch: maintenance/dependencies
   - package-ecosystem: npm
     directory: "/api"
     schedule:
       interval: weekly
+    target-branch: maintenance/dependencies
   - package-ecosystem: npm
     directory: "/frontend"
     schedule:
       interval: weekly
+    target-branch: maintenance/dependencies
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
+    target-branch: maintenance/dependencies
