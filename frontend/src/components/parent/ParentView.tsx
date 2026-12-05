@@ -45,7 +45,7 @@ class ParentView extends React.Component<ParentProps> {
         ))}
         {this.props.timers.length === 0 && <Progress title="Loading" />}
         <IonButton fill="outline" onClick={() => this.props.logout()}>
-          <Trans>Logout</Trans>
+          <Trans id="Logout">Logout</Trans>
         </IonButton>
       </div>
     );

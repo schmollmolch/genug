@@ -29,20 +29,20 @@ export const CountdownRunningState = (props: Props) => {
       return (
         <IonButton onClick={e => run()}>
           <IonIcon slot="start" icon={play} />
-          <Trans>Continue</Trans>
+          <Trans id="Continue">Continue</Trans>
         </IonButton>
       );
     case "running":
       return (
         <IonButton onClick={e => paused()}>
           <IonIcon slot="start" icon={pause} />
-          <Trans>Pause</Trans>
+          <Trans id="Pause">Pause</Trans>
         </IonButton>
       );
     case "expired":
       return (
         <IonBadge color="danger">
-          <Trans>Timer expired!</Trans>
+          <Trans id="Timer expired!">Timer expired!</Trans>
         </IonBadge>
       );
   }

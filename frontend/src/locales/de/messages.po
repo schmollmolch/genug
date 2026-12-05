@@ -13,30 +13,30 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/countdown/CountdownRunningState.tsx:18
+#: src/components/countdown/CountdownRunningState.tsx:32
 msgid "Continue"
 msgstr "Weiter..."
 
-#: src/components/login/Login.tsx:14
+#: src/components/login/Login.tsx:32
 msgid "Hello Stranger"
 msgstr "Hallo Fremdling"
 
-#: src/components/login/Login.tsx:16
-msgid "Login"
-msgstr "Anmelden"
-
-#: src/components/login/Login.tsx:16
+#: src/components/login/Login.tsx:38
 msgid "Login Failed"
 msgstr "Anmelden geht grad nicht"
 
-#: src/components/countdown/CountdownRunningState.tsx:20
+#: src/components/login/Login.tsx:42
+msgid "Login with Google"
+msgstr "Mit Google anmelden"
+
+#: src/components/parent/ParentView.tsx:48
+msgid "Logout"
+msgstr "Abmelden"
+
+#: src/components/countdown/CountdownRunningState.tsx:39
 msgid "Pause"
 msgstr "Pause"
 
-#: src/components/countdown/CountdownRunningState.tsx:22
+#: src/components/countdown/CountdownRunningState.tsx:45
 msgid "Timer expired!"
 msgstr "Zeit ist um. Bis bald!"
-
-#: src/components/common/Progress.tsx:3
-#~ msgid "{0}"
-#~ msgstr "{0}"

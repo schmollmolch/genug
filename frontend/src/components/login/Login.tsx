@@ -29,17 +29,17 @@ const Login = (props: LoginProps) => {
     <IonCard>
       <IonCardHeader>
         <IonCardTitle>
-          <Trans>Hello Stranger</Trans>
+          <Trans id="Hello Stranger">Hello Stranger</Trans>
         </IonCardTitle>
       </IonCardHeader>
       <IonCardContent>
         {props.loginFailed ? (
           <IonButton disabled={true} color={"danger"}>
-            <Trans>Login Failed</Trans>!
+            <Trans id="Login Failed">Login Failed</Trans>!
           </IonButton>
         ) : (
           <IonButton disabled={props.loginInProgress} onClick={login}>
-            <Trans>Login with Google</Trans>
+            <Trans id="Login with Google">Login with Google</Trans>
           </IonButton>
         )}
       </IonCardContent>
