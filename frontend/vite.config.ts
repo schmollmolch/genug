@@ -4,6 +4,9 @@ import { lingui } from "@lingui/vite-plugin";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  build: {
+    outDir: "../dist"
+  },
   plugins: [
     react(),
     lingui({ macroTransform: true }),

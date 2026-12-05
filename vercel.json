@@ -1,6 +1,6 @@
 {
   "buildCommand": "yarn workspace @zeitum/app build",
-  "outputDirectory": "frontend/dist",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/api/:func/:id",
