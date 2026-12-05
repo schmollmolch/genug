@@ -1,5 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "yarn workspace @zeitum/app build && node scripts/vercel-output.mjs",
+  "buildCommand": "yarn workspace @zeitum/app build && node ../scripts/vercel-output.mjs",
   "outputDirectory": ".vercel/output"
 }
