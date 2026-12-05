@@ -1,3 +1,5 @@
+// Assembles .vercel/output (Build Output API v3): static frontend, api/*.func
+// serverless functions, and config.json routes. Run by the root build script.
 import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { build } from "esbuild";
