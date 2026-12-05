@@ -25,6 +25,12 @@
   color: #000000;
 }
 
+.commit-hash {
+  width: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
 @keyframes zeitum-logo-spin {
   0%,90% { /* creates delay */
     transform: rotate(0deg);

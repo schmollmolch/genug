@@ -28,6 +28,14 @@ in `index.css`, not `App.css`.
 - Separated from the content by a **3px solid black bottom border**
   (`ion-header { border-bottom: 3px solid #000000; }`).
 
+## Footer
+
+- Flat: separated from the content by a **3px solid black top border**
+  (`ion-footer { border-top: 3px solid #000000; }`), mirroring the header.
+- Shows the running build's short commit hash (injected at build time via
+  `import.meta.env.VITE_COMMIT_HASH`), tiny monospace text centered in the
+  toolbar.
+
 ## Cards
 
 - Flat: no shadow; framed with the same **3px solid black border**, rounded

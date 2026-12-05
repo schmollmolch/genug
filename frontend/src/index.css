@@ -59,3 +59,14 @@ ion-header {
 ion-header.header-ios ion-toolbar:last-of-type {
   --border-width: 0;
 }
+
+/* Footer separator mirrors the header: 3px solid black top border. */
+ion-footer {
+  border-top: 3px solid #000000;
+}
+
+ion-footer ion-toolbar {
+  --min-height: 32px;
+  --padding-top: 4px;
+  --padding-bottom: 4px;
+}
