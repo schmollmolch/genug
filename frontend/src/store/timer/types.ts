@@ -5,8 +5,9 @@ export const PAUSE_TIMER = "PAUSE";
 export const CONTINUE_TIMER = "CONTINUE";
 export const ADD_TIMER = "ADD";
 export const EXPIRE_TIMER = "EXPIRE";
+export const CREATE_TIMER = "CREATE";
 
-interface TimerAction {
+export interface TimerAction {
   type:
     | typeof PAUSE_TIMER
     | typeof CONTINUE_TIMER
@@ -15,4 +16,10 @@ interface TimerAction {
   timer: Timer;
 }
 
-export type TimerActionTypes = TimerAction;
+export interface CreateTimerAction {
+  type: typeof CREATE_TIMER;
+  name: string;
+  durationMinutes: number;
+}
+
+export type TimerActionTypes = TimerAction | CreateTimerAction;

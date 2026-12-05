@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      match /timers/{timerId} {
+        // the timer id is a UUID: the link /t/<timerId> itself is the secret
+        allow read: if true;
+        allow write: if request.auth != null && request.auth.uid == uid;
+        match /devices/{token} {
+          // the child's device is not logged in; anyone with the timer id
+          // can register a push token (worst case: extra notifications)
+          allow create: if true;
+        }
+      }
+    }
+  }
+}

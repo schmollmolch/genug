@@ -4,8 +4,10 @@ import {
   ADD_TIMER,
   PAUSE_TIMER,
   CONTINUE_TIMER,
-  EXPIRE_TIMER
+  EXPIRE_TIMER,
+  CREATE_TIMER
 } from "./types";
+import { buildTimer } from "./actions";
 const initialState: TimerState = {
   name: "Heather",
   timers: [
@@ -63,9 +65,21 @@ export function timerReducer(
       };
     }
     case ADD_TIMER: {
+      const exists = state.timers.some(t => t.id === action.timer.id);
       return {
         ...state,
-        timers: [action.timer, ...state.timers]
+        timers: exists
+          ? state.timers.map(t =>
+              t.id === action.timer.id ? action.timer : t
+            )
+          : [action.timer, ...state.timers]
+      };
+    }
+    case CREATE_TIMER: {
+      const timer = buildTimer(action.name, action.durationMinutes);
+      return {
+        ...state,
+        timers: [timer, ...state.timers]
       };
     }
     default:

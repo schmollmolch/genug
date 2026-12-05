@@ -6,9 +6,12 @@ import {
   TimerActionTypes,
   PAUSE_TIMER,
   CONTINUE_TIMER,
-  EXPIRE_TIMER
+  EXPIRE_TIMER,
+  CREATE_TIMER,
+  CreateTimerAction,
+  TimerAction
 } from "./types";
-import { addTimer } from "./actions";
+import { addTimer, buildTimer } from "./actions";
 import { AuthActionTypes, LOGIN_SUCCEEDED } from "../auth/types";
 import { loginFailed } from "../auth/actions";
 import { RootAction } from "../types";
@@ -52,7 +55,7 @@ const syncTimer = (timer: Timer) =>
     })()
   );
 
-const updatedTimer = (action: TimerActionTypes): Timer => {
+const updatedTimer = (action: TimerAction): Timer => {
   const t = action.timer;
   if (action.type === CONTINUE_TIMER) {
     return { ...t, status: "running", started: new Date().toISOString() };
@@ -72,9 +75,36 @@ const updatedTimer = (action: TimerActionTypes): Timer => {
 const syncEffect = (action$: Observable<RootAction>) =>
   action$.pipe(
     ofType(PAUSE_TIMER, CONTINUE_TIMER, EXPIRE_TIMER),
-    map(a => updatedTimer(a as TimerActionTypes)),
+    map(a => updatedTimer(a as TimerAction)),
     flatMap(syncTimer),
     ignoreElements(),
+    catchError(err => {
+      console.error(err.message);
+      return of();
+    })
+  );
+
+const createTimerEffect = (action$: Observable<RootAction>) =>
+  action$.pipe(
+    ofType(CREATE_TIMER),
+    map(a => buildTimer((a as CreateTimerAction).name, (a as CreateTimerAction).durationMinutes)),
+    flatMap(timer =>
+      from(
+        (async () => {
+          const user = auth.currentUser;
+          if (!user) throw new Error("not logged in");
+          const headers = await authHeaders();
+          const res = await fetch(`/api/timer/${encodeURI(user.uid)}`, {
+            method: "POST",
+            headers: { "content-type": "application/json", ...headers },
+            body: JSON.stringify(timer)
+          });
+          checkStatus(res);
+          return timer;
+        })()
+      )
+    ),
+    map(addTimer),
     catchError(err => {
       console.error(err.message);
       return of();
@@ -93,4 +123,8 @@ const loadAfterLogin = (action$: Observable<RootAction>) =>
     })
   );
 
-export const timerEffects = combineEpics(syncEffect, loadAfterLogin);
+export const timerEffects = combineEpics(
+  syncEffect,
+  loadAfterLogin,
+  createTimerEffect
+);

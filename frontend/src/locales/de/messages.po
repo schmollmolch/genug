@@ -13,30 +13,111 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#. js-lingui-explicit-id
+#: src/components/parent/ParentView.tsx:106
+msgid "Close"
+msgstr "Schließen"
+
+#. js-lingui-explicit-id
 #: src/components/countdown/CountdownRunningState.tsx:32
 msgid "Continue"
-msgstr "Weiter..."
+msgstr ""
 
+#: src/components/countdown/CountdownRunningState.tsx:32
+#~ msgid "Continue"
+#~ msgstr "Weiter..."
+
+#. js-lingui-explicit-id
+#: src/components/parent/ParentView.tsx:122
+msgid "Copied!"
+msgstr "Kopiert!"
+
+#. js-lingui-explicit-id
+#: src/components/parent/ParentView.tsx:124
+msgid "Copy link"
+msgstr "Link kopieren"
+
+#. js-lingui-explicit-id
+#: src/components/parent/CreateTimerForm.tsx:76
+msgid "Create timer"
+msgstr "Timer erstellen"
+
+#. js-lingui-explicit-id
+#: src/components/parent/CreateTimerForm.tsx:67
+msgid "Duration (minutes)"
+msgstr "Dauer (Minuten)"
+
+#. js-lingui-explicit-id
+#: src/components/parent/ParentView.tsx:82
+msgid "Hand over"
+msgstr "Übergeben"
+
+#. js-lingui-explicit-id
 #: src/components/login/Login.tsx:32
 msgid "Hello Stranger"
-msgstr "Hallo Fremdling"
+msgstr ""
 
+#: src/components/login/Login.tsx:32
+#~ msgid "Hello Stranger"
+#~ msgstr "Hallo Fremdling"
+
+#. js-lingui-explicit-id
 #: src/components/login/Login.tsx:38
 msgid "Login Failed"
-msgstr "Anmelden geht grad nicht"
+msgstr ""
 
+#: src/components/login/Login.tsx:38
+#~ msgid "Login Failed"
+#~ msgstr "Anmelden geht grad nicht"
+
+#. js-lingui-explicit-id
 #: src/components/login/Login.tsx:42
 msgid "Login with Google"
-msgstr "Mit Google anmelden"
+msgstr ""
+
+#: src/components/login/Login.tsx:42
+#~ msgid "Login with Google"
+#~ msgstr "Mit Google anmelden"
+
+#. js-lingui-explicit-id
+#: src/components/parent/ParentView.tsx:88
+msgid "Logout"
+msgstr ""
 
 #: src/components/parent/ParentView.tsx:48
-msgid "Logout"
-msgstr "Abmelden"
+#~ msgid "Logout"
+#~ msgstr "Abmelden"
 
+#. js-lingui-explicit-id
+#: src/components/parent/CreateTimerForm.tsx:51
+msgid "Name"
+msgstr "Name"
+
+#. js-lingui-explicit-id
+#: src/components/parent/CreateTimerForm.tsx:39
+msgid "New timer"
+msgstr "Neuer Timer"
+
+#. js-lingui-explicit-id
 #: src/components/countdown/CountdownRunningState.tsx:39
 msgid "Pause"
-msgstr "Pause"
+msgstr ""
 
+#: src/components/countdown/CountdownRunningState.tsx:39
+#~ msgid "Pause"
+#~ msgstr "Pause"
+
+#. js-lingui-explicit-id
+#: src/components/child/ChildView.tsx:82
 #: src/components/countdown/CountdownRunningState.tsx:45
 msgid "Timer expired!"
-msgstr "Zeit ist um. Bis bald!"
+msgstr ""
+
+#: src/components/countdown/CountdownRunningState.tsx:45
+#~ msgid "Timer expired!"
+#~ msgstr "Zeit ist um. Bis bald!"
+
+#. js-lingui-explicit-id
+#: src/components/child/ChildView.tsx:66
+msgid "Timer not found"
+msgstr "Timer nicht gefunden"

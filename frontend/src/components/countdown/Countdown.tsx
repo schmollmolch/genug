@@ -16,7 +16,7 @@ interface Props {
   expireTimer: () => void;
 }
 
-const format = (totalSeconds: number): string => {
+export const format = (totalSeconds: number): string => {
   const s = Math.max(0, Math.floor(totalSeconds % 60));
   const m = Math.floor(totalSeconds / 60) % 60;
   const h = Math.floor(totalSeconds / 3600);
@@ -24,7 +24,7 @@ const format = (totalSeconds: number): string => {
   return h + ":" + (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
 };
 
-const getCurrentSecondsLeft = (timer: Timer): number => {
+export const getCurrentSecondsLeft = (timer: Timer): number => {
   if (timer.status !== "running") return timer.remainingSecondsSinceLastStart;
   const endsAt =
     new Date(timer.started).getTime() + timer.remainingSecondsSinceLastStart * 1000;

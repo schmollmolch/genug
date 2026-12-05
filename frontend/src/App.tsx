@@ -17,9 +17,11 @@ import {
   IonTitle
 } from "@ionic/react";
 
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { connect } from "react-redux";
 import { AppState } from "./store";
 import { ParentView } from "./components/parent";
+import { ChildView } from "./components/child";
 import { Login } from "./components/login";
 
 interface AppProps {
@@ -41,7 +43,17 @@ const App = (props: AppProps) => {
         </IonToolbar>
       </IonHeader>
 
-      <IonContent>{props.loggedIn ? <ParentView /> : <Login />}</IonContent>
+      <IonContent>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/t/:timerId" element={<ChildView />} />
+            <Route
+              path="*"
+              element={props.loggedIn ? <ParentView /> : <Login />}
+            />
+          </Routes>
+        </BrowserRouter>
+      </IonContent>
 
       <IonFooter>
         <IonToolbar>
