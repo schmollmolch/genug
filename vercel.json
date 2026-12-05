@@ -1,18 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "yarn workspace @zeitum/app build",
-  "rewrites": [
-    {
-      "source": "/api/:func/:id",
-      "destination": "/api/:func?id=:id"
-    },
-    {
-      "source": "/",
-      "destination": "/dist/index.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/dist/$1"
-    }
-  ]
+  "buildCommand": "yarn workspace @zeitum/app build && node scripts/vercel-output.mjs",
+  "outputDirectory": ".vercel/output"
 }
