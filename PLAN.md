@@ -1,86 +1,73 @@
-# PLAN — finishing zeitum!
+# PLAN — implementing the four open issues
 
-Implementation plan for the unfinished features described in [CONTEXT.md](./CONTEXT.md), plus modernization of all dependencies to recent versions. Version targets reflect the latest stable releases as of late 2026.
+This plan replaces the previous one. The dependency modernization and Firebase/Vercel
+migration it described are done (see git history and [CHECKLIST.md](./CHECKLIST.md)).
+What remains are the four open GitHub issues, implemented in dependency order.
+Open questions that shape details are listed at the bottom.
 
-## Phase 0 — Dependency modernization ✅ done
+## Phase 1 — #4 Create new timer with a configurable daily budget
 
-| Package | Current (2019) | Target | Notes |
-|---|---|---|---|
-| react / react-dom | 16.10 | ^19 (19.3.x) | Codemod available: `npx types-react-codemod@latest preset-19` |
-| @types/react, @types/react-dom | 16.9 | ^19 | |
-| typescript | 3.6.3 | ^5.9 | 6.0 in beta; stay on 5.9 stable |
-| react-scripts (CRA) | 3.2 | **remove** → vite ^8 + @vitejs/plugin-react + vitest ^4 | CRA is deprecated/unmaintained; migrate build to Vite |
-| @ionic/react, @ionic/core | 4.10-rc | ^8 (8.8.x) | Ionic 8 supports React 17+; component APIs used here (IonCard, IonButton, IonBadge, IonSpinner) are compatible |
-| ionicons | ~4.6.3 | ^8 | icon import paths unchanged (`ionicons/icons`) |
-| @ionic/pwa-elements | 1.4 | **remove** | deprecated; PWA features come from the service worker/Vite PWA plugin instead |
-| @capacitor/core, @capacitor/cli, capacitor.config.json | 1.2 | **remove** | dropping Capacitor — the app stays a pure PWA and uses the Web Push API (see Phase 4) |
-| firebase | ~7.1.0 | ^13 (13.x) | v9+ modular API (`firebase/auth`, `firebase/messaging`); rewrite all imports |
-| @lingui/react, @lingui/macro, @lingui/cli | 2.8 | ^6 (6.x) | v5+ split macros into `@lingui/react/macro`; new `lingui.config.ts`; catalogs switch to `messages.po` + compiled output via `lingui compile` |
-| redux | 4.0 | ^4.2.1 | redux-observable 2 peers redux <5; ^5 triggers peer conflict |
-| react-redux | 7.1 | ^9 | works with React 19 |
-| redux-observable | 1.2 | ^2.0 (stable; 3.0 is RC) | v2 requires RxJS 7 and new `createEpicMiddleware<RootEpic>()` typing |
-| rxjs | 6.5 | ^7 | `flatMap` → `mergeMap` (alias still works), `ofType` typing changes |
-| react-router(-dom) | 5.1 | ^7 (or drop — app has a single view) | |
-| moment / moment-timezone | 0.5.x | replace with native `Intl.DurationFormat` + plain Date math | moment is in maintenance mode; countdown math is simple enough to do without it |
-| yeast | 0.1 | replace with `crypto.randomUUID()` | no dependency needed |
-| @now/node | ^1.0.1 | @vercel/node ^5 | `now.json` support is removed on Vercel after 2026-03-31 → rename to `vercel.json` |
-| debug, @types/debug | 4.1 | ^4 latest | keep |
-| root devDeps (eslint, prettier, husky) | 2019 pins | latest | eslint ^9 flat config, prettier ^3, husky ^9 |
-| Node engines | >=10.10 | >=20 | Vercel deprecated Node 18 (2025-09-01); use Node 20/22 LTS |
+Foundation first: the other features need real, creatable timers.
 
-## Phase 1 — Build & deploy migration ✅ done (stays on Vercel's free Hobby tier)
+1. Extend `Timer` in `types.d.ts` with `dailyBudgetSeconds: number` (the configured budget).
+2. New `CreateTimerForm` component in `frontend/src/components/parent/` (name + budget in
+   minutes, Ionic inputs) rendered in `ParentView.tsx` above the timer list.
+3. New redux action `CREATE_TIMER` (`store/timer/actions.ts`, `types.ts`, `reducers.ts`):
+   builds a `Timer` with `crypto.randomUUID()` id, `status: "paused"`,
+   `remainingSecondsSinceLastStart = dailyBudgetSeconds`, `started = now`.
+4. New epic in `store/timer/effects.ts`: on `CREATE_TIMER`, `POST /api/timer/<uid>`
+   (endpoint already accepts POST in `api/timer/index.ts`) and dispatch `ADD_TIMER`.
+5. Tests in `store/timer/reducers.test.ts` for the new action.
 
-1. Replace `react-scripts` with Vite: new `vite.config.ts`, move `public/` assets, replace `%PUBLIC_URL%` usages, add service-worker/PWA setup (e.g. `vite-plugin-pwa`).
-2. Rename `now.json` → `vercel.json`; switch builder `@now/node` → `@vercel/node`; keep routes `/api/<func>/<id>` and static frontend; set `engines.node` to `>=20`.
-3. Replace tslint with eslint (flat config) or Biome; keep prettier + husky pre-commit.
-4. Free-tier check: static hosting + a few small serverless functions fit comfortably in the Hobby plan (100 GB bandwidth/month, ample function GB-hours). Caveats: function execution time is capped on Hobby (fine for these endpoints), and **Vercel Cron is a Pro feature** — scheduled jobs (Phase 4) must run elsewhere (Firebase scheduled functions or a GitHub Actions cron).
-5. Verify `yarn build` and a Vercel deployment of both the static frontend and the two API functions.
+## Phase 2 — #5 Hand over the timer to the child (QR code / link)
 
-## Phase 2 — Real authentication with Google ✅ done
+1. Public, login-free child view: new route `/t/:timerId` (e.g. `ChildView.tsx`) that shows
+   the timer name and live countdown read-only. The timer id is a UUID, so the link itself
+   is the secret. Data via a public read of the timer doc (Firestore security rules
+   currently require auth — add a rule allowing read of a single timer doc, or a small
+   public API function).
+2. QR code: add `qrcode.react` dependency; in `ParentView` each `Countdown` card gets a
+   "Hand over" button opening a modal with the QR code of `https://zeitum.de/t/<timerId>`
+   plus a copy-link button.
+3. Email link (optional, see open questions): requires a transactional mail provider —
+   either a new serverless function using a mail API, or skip in favor of QR/copy-link.
+4. Child device push registration: the child opening `/t/:timerId` registers its web push
+   token into a `devices` subcollection **on the timer doc** (today tokens live under the
+   parent's user doc in `push.ts`), so the child's device gets notified too.
 
-1. Initialize Firebase app in the frontend (modular SDK, config from env vars).
-2. Implement a `LOGIN_GOOGLE` epic with `signInWithPopup` / `signInWithRedirect` (Google provider enabled in the `genugco` Firebase project). Google Sign-In is free on Firebase's Spark plan and needs no additional service costs; Apple Sign-In was dropped (requires the $99/yr Apple Developer Program).
-3. Persist session via `onAuthStateChanged`; map Firebase user → `LOGIN_SUCCEEDED(email)` / `LOGIN_FAILED`.
-4. Add a logout action; guard `ParentView` on real auth state instead of the boolean mock.
+## Phase 3 — #1 Notify out-of-time (finish end-to-end)
 
-## Phase 3 — Backend: real timer storage & API ✅ done (Firebase, as originally envisioned)
+Mostly scaffolded already: `api/expire/index.ts` (cron via `.github/workflows/expire.yml`)
+flips running timers past their end time to `expired` and sends an FCM multicast.
+Remaining work:
 
-Firebase is not a new choice here — the original repo already depends on `firebase ~7.1.0` and links the Firebase project `genugco` in the README, so this phase finishes the intended stack (Firestore + Auth + FCM).
+1. `api/expire/index.ts`: also read the timer-level `devices` subcollection (Phase 2) and
+   include those tokens in the multicast; mark the timer `notified: true` so the push is
+   sent only once.
+2. `frontend/src/components/parent/push.ts`: foreground `onMessage` currently only logs —
+   dispatch `EXPIRE_TIMER` (or show an in-app toast/badge) so an open app reacts instantly.
+3. Child view `/t/:timerId` listens to its timer and flips to the red "Timer expired!"
+   badge in real time.
+4. Reminder of the iOS caveat: web push needs the PWA added to the home screen (iOS 16.4+).
 
-1. Choose Firestore via `firebase-admin` in the API functions.
-2. `GET /api/timer/:id` → return the user's timers from Firestore instead of the hardcoded "John plays Splatoon" stub; keep 401 without id, add Firebase ID-token verification.
-3. Add `POST/PATCH /api/timer/:id` for pause/continue so state survives reloads (sync `status`, `started`, `remainingSecondsSinceLastStart`).
-4. `GET /api/status` → real health check (Firestore reachability) returning `BackendStatus`.
+## Phase 4 — #3 Additional login providers ("facebook / GitHub / twitter / younameit")
 
-## Phase 4 — The core feature: notify the child when time is over ✅ done (Web Push, no Capacitor)
+Google login is done (`store/auth/effects.ts`). Add the others as Firebase Auth providers:
 
-The app stays a pure PWA (still the right approach for a web-first family app). Capacitor is dropped — it only wraps the app as a native binary for the app stores, which we don't need. Notification delivery uses the **Web Push API** via FCM for web:
-
-1. Frontend: `firebase/messaging` (`getToken` with the VAPID key) to obtain the web push token; a service worker displays notifications while the app is closed.
-2. Store each device's web push token in Firestore under the timer/user.
-3. Expiry detection server-side: a Firebase scheduled function (or a GitHub Actions cron calling the API — Vercel Cron is Pro-only) checks running timers whose `started + remainingSecondsSinceLastStart` has passed → set `status: "expired"` and send the FCM web push ("Zeit ist um. Bis bald!").
-4. iOS caveat: web push on iOS/Safari only works after the PWA is added to the home screen (iOS 16.4+, delivered via APNS). Android/Chrome and desktop work in the browser directly.
-5. In-app fallback: when the app is open, a local per-second check flips the timer to `expired` and shows the badge (already sketched in `CountdownRunningState`).
-
-## Phase 5 — Countdown correctness fixes ✅ done
-
-1. `Countdown.tsx`: replace `setTimeout` during render with a `useEffect` + `setInterval(1000)` (or a single effect keyed on `status`).
-2. Remove or replace the `pauseEffect` 30 s auto-continue placeholder in `store/timer/effects.ts` (it silently resumes paused timers).
-3. Add the missing `running → expired` transition in the reducer/effects when `remainingSecondsSinceLastStart` hits 0.
-4. Sync pause/continue to the API (Phase 3) instead of local-only state.
-
-## Phase 6 — i18n, tests, polish ✅ done
-
-1. Migrate Lingui config to v6 (`lingui.config.ts`), fix macro imports (`@lingui/react/macro`), wrap the app in `I18nProvider`, activate locale from `navigator.language`.
-2. Replace the CRA smoke test with a Vite-compatible test runner (vitest) covering the timer reducer (pause/continue/expire math).
-3. Re-enable Dependabot/Renovate so the Phase 0 versions don't rot again.
-
-## Phase 7 — CI/CD via GitHub Actions ✅ done
-
-1. `.github/workflows/ci.yml`: on every push/PR to `main` — install, typecheck (api, frontend, service worker), vitest, vite build; on `main` it also deploys to Vercel production via `amondnet/vercel-action` (needs `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` secrets).
-2. `.github/workflows/expire.yml`: cron every minute calling `POST https://zeitum.de/api/expire` with the `CRON_SECRET` header (Vercel Cron is Pro-only, so the schedule runs on GitHub Actions' free tier).
-3. `.github/dependabot.yml`: weekly dependency updates for root, `api/`, `frontend/`, and GitHub Actions.
+1. GitHub: `GithubAuthProvider` + `LOGIN_GITHUB` action/epic + button in `Login.tsx`;
+   enable the provider in the Firebase console. Free, no extra setup beyond the OAuth app.
+2. Facebook: same pattern with `FacebookAuthProvider`; requires a Facebook app — see open
+   questions.
+3. Twitter/X: not feasible on the free tier (X API Basic plan is paid since 2023) —
+   document as declined unless you want to pay.
 
 ## Suggested order
 
-Phase 0 → Phase 1 → Phase 2 → Phase 3 → Phase 5 → Phase 4 → Phase 6 → Phase 7 (all done; manual setup steps are in [CHECKLIST.md](./CHECKLIST.md)).
+Phase 1 (#4) → Phase 2 (#5) → Phase 3 (#1) → Phase 4 (#3).
+
+## Open questions
+
+1. #4 "configurable daily budget": does an expired timer reset to its budget each day
+   (daily allowance), or is the budget just the one-time initial duration?
+2. #5: QR code only, or also email link (email needs a mail provider account/key)?
+3. #3: which providers to actually enable — GitHub only, GitHub + Facebook, or more?
