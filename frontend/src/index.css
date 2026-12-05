@@ -12,3 +12,50 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Ionic's core.css loads after this file and sets a blue :root palette,
+   so html:root is needed to outrank it: buttons get black background,
+   white text. */
+html:root {
+  --ion-color-primary: #000000;
+  --ion-color-primary-rgb: 0, 0, 0;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #000000;
+  --ion-color-primary-tint: #1a1a1a;
+}
+
+/* Flat buttons: no shadow, rounded corners. Outline (off-nominal) buttons
+   get a 3px black border. Outer-document rules beat Ionic's shadow-DOM
+   :host rules, so plain element/class selectors are enough here. */
+ion-button {
+  --box-shadow: none;
+  --border-radius: 8px;
+}
+
+ion-button.button-outline {
+  --border-width: 3px;
+  --border-color: #000000;
+}
+
+/* Flat chrome: no md header elevation shadow, no card shadows. */
+ion-header.header-md {
+  box-shadow: none;
+}
+
+ion-card {
+  box-shadow: none;
+  border: 3px solid #000000;
+  border-radius: 8px;
+}
+
+/* Header separator: 3px solid black bottom border instead of a shadow.
+   On ios the toolbar draws its own hairline — disable it so only the
+   3px border shows. */
+ion-header {
+  border-bottom: 3px solid #000000;
+}
+
+ion-header.header-ios ion-toolbar:last-of-type {
+  --border-width: 0;
+}

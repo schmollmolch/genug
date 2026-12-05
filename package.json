@@ -10,6 +10,9 @@
     "api",
     "frontend"
   ],
+  "scripts": {
+    "on": "yarn workspace @zeitum/app dev"
+  },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",
